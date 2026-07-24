@@ -43,12 +43,19 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Ex1_ElementaryOperations.cs" />
-    <Compile Include="Ex2_SpeakingClock.cs" />
-    <Compile Include="Ex3_Pyramid.cs" />
-    <Compile Include="Ex4_Factorial.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="S1_Ex1_ElementaryOperations.cs" />
+    <Compile Include="S1_Ex2_SpeakingClock.cs" />
+    <Compile Include="S1_Ex3_Pyramid.cs" />
+    <Compile Include="S1_Ex4_Factorial.cs" />
+    <Compile Include="S2_2022.cs" />
+    <Compile Include="S2_Ex1_TasksTables.cs" />
+    <Compile Include="S2_Ex2_Morpion.cs" />
+    <Compile Include="S2_Ex3_Search.cs" />
+    <Compile Include="S3_Ex1_AdministrativeTasks.cs" />
+    <Compile Include="S3_Ex2_CesarCode.cs" />
+    <Compile Include="S3_Ex3_MorseCode.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

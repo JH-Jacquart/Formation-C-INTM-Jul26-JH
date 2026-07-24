@@ -21,7 +21,7 @@ namespace Exercice
                     Console.Write(" ");
                 }
 
-                // Affiche o (2j - 1) fois
+                // Affiche + (2j - 1) fois
                 for (int i = 0; i < 2 * j - 1; i++)
                 {
                     if ((j+1)%2==0)

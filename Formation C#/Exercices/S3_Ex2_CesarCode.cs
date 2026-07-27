@@ -75,20 +75,68 @@ namespace Exercices
 
         public string DecryptCesarCode(string line)
         {
-            //TODO
-            return string.Empty;
+            if (line == null || line == string.Empty)
+                return line;
+
+            StringBuilder result = new StringBuilder();
+
+            foreach (char c in line)
+            {
+                bool found = false;
+
+                for (int i = 0; i < _cesarTable.GetLength(0); i++)
+                {
+                    if (c == _cesarTable[i, 1])
+                    {
+                        result.Append(_cesarTable[i, 0]);
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    result.Append(c);
+                }
+            }
+
+            return result.ToString();
         }
 
         public string GeneralCesarCode(string line, int x)
         {
-            //TODO
-            return string.Empty;
+            if (line == null || line == string.Empty)
+                return line;
+
+            StringBuilder result = new StringBuilder();
+
+            foreach (char c in line)
+            {
+                if (c >= 'A' && c <= 'Z')
+                    result.Append((char)('A' + (c - 'A' + x) % 26));
+                else
+                    result.Append(c);
+            }
+
+            return result.ToString();
         }
 
         public string GeneralDecryptCesarCode(string line, int x)
         {
-            //TODO
-            return string.Empty;
+            if (line == null || line == string.Empty)
+                return line;
+
+            StringBuilder result = new StringBuilder();
+
+            foreach (char c in line)
+            {
+                if (c >= 'A' && c <= 'Z')
+                    result.Append((char)('A' + (c - 'A' - x) % 26));
+                else
+                    result.Append(c);
+            }
+
+            return result.ToString();
         }
     }
 }

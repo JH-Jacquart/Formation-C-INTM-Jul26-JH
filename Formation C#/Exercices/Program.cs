@@ -124,6 +124,7 @@ namespace Exercices
             Console.WriteLine(AdministrativeTasks.ControlFormat("M.  Plenko      Andrej      24"));
 
             //c Format de date
+            Console.WriteLine("S3.Ex1.c");
             string report = "1982-10-09 : Appel de Andrej à Nikolai, arrestation des deux suspects le 1982-10-09.";
             string result = AdministrativeTasks.ChangeDate(report);
             Console.WriteLine("rapport pre modif");
@@ -133,17 +134,48 @@ namespace Exercices
 
             //Ex2 Code César
             //Chiffrement Simple
-            //1 bah ça sert à coder des trucs
+            //1 ça sert à pairer symoble d'entrée/symbole de sortie
             //2a
-            Cesar pediluve = new Cesar();
+            Console.WriteLine("S3.Ex2.a");
+            Cesar cesar1 = new Cesar();
             string text2 = "JE COLLECTIONNE DES CANARDS PAR MILLIERS";
-            Console.WriteLine("JE COLLECTIONNE DES CANARDS PAR MILLIERS");
-            Console.WriteLine(pediluve.CesarCode(text2));
+            Console.WriteLine(text2);
+            Console.WriteLine(cesar1.CesarCode(text2));
 
             //2b
+            Console.WriteLine("S3.Ex2.b");
+            Cesar cesar2 = new Cesar();
+            string text3 = "JE COLLECTIONNE DES PANGOLINS PAR MILLIONS";
+            Console.WriteLine(text3);
+            Console.WriteLine(cesar1.CesarCode(text3));
+            Console.WriteLine(cesar2.DecryptCesarCode(cesar1.CesarCode(text3)));
 
+            //3
+            //3a
+            Console.WriteLine("S3.Ex3.a");
+            Cesar cesar3 = new Cesar();
+            string text4 = "JE COLLECTIONNE DES DROMADAIRES PAR MILLIARDS";
+            int x = 1;
+            Console.WriteLine(text4);
+            Console.WriteLine(cesar3.GeneralCesarCode(text4, x));
 
+            //3b
+            Console.WriteLine("S3.Ex3.b");
+            Cesar cesar4 = new Cesar();
+            string text5 = "JE COLLECTIONNE DES DROMADAIRES PAR BILLIONS";
+            int y = 2;
+            Console.WriteLine(text5);
+            Console.WriteLine(cesar3.GeneralCesarCode(text5, y));
+            Console.WriteLine(cesar4.GeneralDecryptCesarCode(cesar3.GeneralCesarCode(text5, y), y));
 
+            //Serie 4-----------------------------------------------------
+
+            //Ex1 Conseil de classe
+            Console.WriteLine("S4.Ex1");
+            string FEntree = "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\test_entree.csv";
+            string FSortie = "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\test_sortie.csv";
+            ClassCouncil.SchoolMeans(FEntree, FSortie);
+            Console.WriteLine("check les fichiers");
         }
     }
 }

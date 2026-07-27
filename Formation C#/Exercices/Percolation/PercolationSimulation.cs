@@ -26,12 +26,44 @@ namespace Percolation
     {
         public PclData MeanPercolationValue(int size, int t)
         {
+            Double SommeRapports = 0;
+            int cnt = 0;
+            int n = 10;
+            PercolationSimulation simulation = new PercolationSimulation();
+            while (cnt < t)
+            {
+
+                SommeRapports = SommeRapports + simulation.PercolationValue(n);
+
+
+
+                cnt = cnt + 1;
+            }
+
+
             return new PclData();
         }
 
         public double PercolationValue(int size)
         {
-            return 0;
+            Percolation grille = new Percolation(size);
+            Random rand = new Random();
+
+            int nbCasesOuvertes = 0;
+
+            while (!grille.Percolate())
+            {
+                int i = rand.Next(size);
+                int j = rand.Next(size);
+
+                if (!grille.IsOpen(i, j))
+                {
+                    grille.Open(i, j);
+                    nbCasesOuvertes = nbCasesOuvertes + 1;
+                }
+            }
+
+            return (double)nbCasesOuvertes / (size * size);
         }
     }
 }

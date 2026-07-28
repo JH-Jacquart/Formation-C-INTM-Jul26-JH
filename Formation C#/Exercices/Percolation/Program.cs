@@ -12,11 +12,14 @@ namespace Percolation
         static void Main(string[] args)
         {
             Console.WriteLine("---");
-            int n = 10;
+            int n = 30;
             PercolationSimulation simulation = new PercolationSimulation();
-            double resultat = simulation.PercolationValue(n);
-            Console.WriteLine($"rapport (CasesOuvertes / CasesTotales = {resultat}");
-     
+            //double resultat = simulation.PercolationValue(n);
+            //Console.WriteLine($"rapport (CasesOuvertes / CasesTotales = {resultat}");
+
+            PclData data = simulation.MeanPercolationValue(n, 50);
+            Console.WriteLine($"moyenne : {data.Mean} , ecart-type : {data.StandardDeviation} ");
+
             // Keep the console window open
             Console.WriteLine("----------------------");
             Console.WriteLine("Press any key to exit.");

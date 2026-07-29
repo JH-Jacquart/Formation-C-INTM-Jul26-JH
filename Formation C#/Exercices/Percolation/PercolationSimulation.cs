@@ -26,22 +26,27 @@ namespace Percolation
     {
         public PclData MeanPercolationValue(int size, int t)
         {
-            Double SommeRapports = 0;
+            double SommeRapports = 0;
+            double std = 0;
             int cnt = 0;
             int n = 10;
-            PercolationSimulation simulation = new PercolationSimulation();
+            //PercolationSimulation simulation = new PercolationSimulation();
             while (cnt < t)
             {
+                double value = PercolationValue(n);
+                SommeRapports = SommeRapports + value;
 
-                SommeRapports = SommeRapports + simulation.PercolationValue(n);
-
-
+                std += Math.Pow(value, 2);
 
                 cnt = cnt + 1;
             }
 
+            SommeRapports = SommeRapports / t;
+            std = Math.Sqrt(Math.Abs(std / t - Math.Pow(SommeRapports, 2)));
+            PclData result = new PclData
+            { Mean = SommeRapports, StandardDeviation = Math.Abs(std) / SommeRapports };
 
-            return new PclData();
+            return result;
         }
 
         public double PercolationValue(int size)

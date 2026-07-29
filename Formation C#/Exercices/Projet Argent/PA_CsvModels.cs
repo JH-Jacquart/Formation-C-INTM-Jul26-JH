@@ -1,7 +1,9 @@
 ﻿using System;
 using ProjetBanque.Metier;
 
-namespace Banque
+namespace ProjetBanque.DTO
+//namespace PA.DTO
+//Namespace PA
 {
     /// Représente une ligne du fichier Cartes.csv.
     /// Format :

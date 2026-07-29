@@ -1,17 +1,15 @@
 ﻿using Banque;
 using System.Collections.Generic;
 using System.IO;
+using ProjetBanque.DTO;
 
-namespace Banque
+namespace ProjetBanque.IO
 {
     public class StatutWriter
     {
-        /// <summary>
         /// Écrit le fichier Statuts.csv
-        ///
         /// Format :
         /// Identifiant;Statut
-        /// </summary>
         public void Ecrire(
             string chemin,
             List<StatutCsv> statuts)
@@ -20,14 +18,16 @@ namespace Banque
                 return;
 
 
-            using StreamWriter writer =
-                new StreamWriter(chemin);
-
-
-            foreach (StatutCsv statut in statuts)
+            using (StreamWriter writer =
+                new StreamWriter(chemin))
             {
-                writer.WriteLine(
-                    $"{statut.Identifiant};{statut.Statut}");
+
+                foreach (StatutCsv statut in statuts)
+                {
+                    writer.WriteLine(
+                        $"{statut.Identifiant};{statut.Statut}");
+                }
+
             }
         }
     }

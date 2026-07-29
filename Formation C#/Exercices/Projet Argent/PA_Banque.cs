@@ -1,18 +1,36 @@
 ﻿using Banque;
+using ProjetBanque.DTO;
 using System;
 using System.Collections.Generic;
 
 namespace ProjetBanque.Metier
 {
+    /// <summary>
+    /// Types de comptes bancaires.
+    /// </summary>
+    public enum TypeCompte
+    {
+        Courant,
+        Livret
+    }
+
+    /// <summary>
+    /// Statut d'exécution d'une transaction.
+    /// </summary>
+    public enum Statut
+    {
+        OK,
+        KO
+    }
+
+    /// <summary>
     /// Classe principale du système bancaire.
-    /// Elle gère les cartes, comptes et transactions.
+    /// </summary>
     public class Banque
     {
         private readonly Dictionary<int, Compte> comptes;
 
         private readonly Dictionary<string, Carte> cartes;
-
-        private readonly HashSet<int> transactionsTraitees;
 
 
 
@@ -22,18 +40,17 @@ namespace ProjetBanque.Metier
 
             cartes = new Dictionary<string, Carte>();
 
-            transactionsTraitees =
-                new HashSet<int>();
         }
 
 
 
-        #region Chargement depuis DTO
+        #region Chargement depuis les DTO
 
 
-        /// Création des cartes depuis les données CSV.
-        public void ChargerCartes(
-            List<CarteCsv> donnees)
+        /// <summary>
+        /// Charge les cartes provenant du fichier CSV.
+        /// </summary>
+        public void ChargerCartes(List<CarteCsv> donnees)
         {
             foreach (CarteCsv ligne in donnees)
             {
@@ -42,15 +59,16 @@ namespace ProjetBanque.Metier
                         ligne.NumeroCarte,
                         ligne.Plafond);
 
-
                 AjouterCarte(carte);
             }
         }
 
 
-        /// Création des comptes depuis les données CSV.
-        public void ChargerComptes(
-            List<CompteCsv> donnees)
+
+        /// <summary>
+        /// Charge les comptes provenant du fichier CSV.
+        /// </summary>
+        public void ChargerComptes(List<CompteCsv> donnees)
         {
             foreach (CompteCsv ligne in donnees)
             {
@@ -61,13 +79,15 @@ namespace ProjetBanque.Metier
                         ligne.TypeCompte,
                         ligne.SoldeInitial);
 
-
                 AjouterCompte(compte);
             }
         }
 
 
-        /// Conversion DTO -> objet métier.
+
+        /// <summary>
+        /// Convertit un DTO en objet métier.
+        /// </summary>
         public Transaction ConvertirTransaction(
             TransactionCsv ligne)
         {
@@ -79,49 +99,42 @@ namespace ProjetBanque.Metier
                 ligne.Destinataire);
         }
 
-
         #endregion
 
+        #region Gestion des cartes
 
 
-        #region Gestion cartes
-
-
-        public bool AjouterCarte(
-            Carte carte)
+        /// <summary>
+        /// Ajoute une carte à la banque.
+        /// </summary>
+        public bool AjouterCarte(Carte carte)
         {
             if (carte == null)
                 return false;
 
-
-            if (cartes.ContainsKey(
-                carte.NumeroCarte))
-            {
+            if (cartes.ContainsKey(carte.NumeroCarte))
                 return false;
-            }
-
 
             cartes.Add(
                 carte.NumeroCarte,
                 carte);
-
 
             return true;
         }
 
 
 
-        public Carte ObtenirCarte(
-            string numeroCarte)
+        /// <summary>
+        /// Retourne une carte à partir de son numéro.
+        /// </summary>
+        public Carte ObtenirCarte(string numeroCarte)
         {
             if (numeroCarte == null)
                 return null;
 
-
             cartes.TryGetValue(
                 numeroCarte,
                 out Carte carte);
-
 
             return carte;
         }
@@ -131,57 +144,47 @@ namespace ProjetBanque.Metier
 
 
 
-        #region Gestion comptes
+        #region Gestion des comptes
 
 
-        public bool AjouterCompte(
-            Compte compte)
+        /// <summary>
+        /// Ajoute un compte à la banque.
+        /// </summary>
+        public bool AjouterCompte(Compte compte)
         {
             if (compte == null)
                 return false;
 
-
-            if (comptes.ContainsKey(
-                compte.Identifiant))
-            {
+            if (comptes.ContainsKey(compte.Identifiant))
                 return false;
-            }
-
 
             Carte carte =
-                ObtenirCarte(
-                    compte.NumeroCarte);
+                ObtenirCarte(compte.NumeroCarte);
 
-
-            // Un compte doit appartenir
-            // à une carte existante.
+            // Un compte doit obligatoirement
+            // être associé à une carte existante.
             if (carte == null)
                 return false;
-
-
 
             comptes.Add(
                 compte.Identifiant,
                 compte);
 
-
-
-            carte.AjouterCompte(
-                compte);
-
+            carte.AjouterCompte(compte);
 
             return true;
         }
 
 
 
-        public Compte ObtenirCompte(
-            int identifiant)
+        /// <summary>
+        /// Recherche un compte par son identifiant.
+        /// </summary>
+        public Compte ObtenirCompte(int identifiant)
         {
             comptes.TryGetValue(
                 identifiant,
                 out Compte compte);
-
 
             return compte;
         }
@@ -189,11 +192,13 @@ namespace ProjetBanque.Metier
 
         #endregion
 
-
-
         #region Vérifications métier
 
 
+        /// <summary>
+        /// Vérifie si deux comptes appartiennent
+        /// à la même carte bancaire.
+        /// </summary>
         private bool MemeCarte(
             Compte compte1,
             Compte compte2)
@@ -204,10 +209,15 @@ namespace ProjetBanque.Metier
 
 
 
-        /// Règles cartes :
-        /// - même carte : autorisé
-        /// - cartes différentes :
-        ///   uniquement Courant -> Courant
+        /// <summary>
+        /// Vérifie si un transfert est autorisé.
+        ///
+        /// Même carte :
+        /// toutes les opérations sont autorisées.
+        ///
+        /// Cartes différentes :
+        /// uniquement entre deux comptes Courant.
+        /// </summary>
         private bool TransfertAutorise(
             Compte expediteur,
             Compte destinataire)
@@ -219,7 +229,6 @@ namespace ProjetBanque.Metier
                 return true;
             }
 
-
             return expediteur.Type ==
                    TypeCompte.Courant
                    &&
@@ -229,6 +238,10 @@ namespace ProjetBanque.Metier
 
 
 
+        /// <summary>
+        /// Vérifie que le plafond de la carte
+        /// n'est pas dépassé.
+        /// </summary>
         private bool PlafondRespecte(
             Compte compte,
             decimal montant,
@@ -238,10 +251,8 @@ namespace ProjetBanque.Metier
                 ObtenirCarte(
                     compte.NumeroCarte);
 
-
             if (carte == null)
                 return false;
-
 
             return carte.PlafondDisponible(
                 montant,
@@ -251,22 +262,20 @@ namespace ProjetBanque.Metier
 
         #endregion
 
+        #region Exécution des opérations
 
 
-        #region Exécution opérations
-
-
-        private bool ExecuterDepot(
-            Transaction transaction)
+        /// <summary>
+        /// Exécute un dépôt (expéditeur = 0).
+        /// </summary>
+        private bool ExecuterDepot(Transaction transaction)
         {
             Compte destinataire =
                 ObtenirCompte(
                     transaction.Destinataire);
 
-
             if (destinataire == null)
                 return false;
-
 
             return destinataire.Deposer(
                 transaction.Montant);
@@ -274,18 +283,17 @@ namespace ProjetBanque.Metier
 
 
 
-        private bool ExecuterRetrait(
-            Transaction transaction)
+        /// <summary>
+        /// Exécute un retrait (destinataire = 0).
+        /// </summary>
+        private bool ExecuterRetrait(Transaction transaction)
         {
             Compte expediteur =
                 ObtenirCompte(
                     transaction.Expediteur);
 
-
             if (expediteur == null)
                 return false;
-
-
 
             if (!PlafondRespecte(
                 expediteur,
@@ -295,35 +303,46 @@ namespace ProjetBanque.Metier
                 return false;
             }
 
+            bool resultat =
+                expediteur.Retirer(
+                    transaction.Montant);
 
+            if (resultat)
+            {
+                Carte carte =
+                    ObtenirCarte(
+                        expediteur.NumeroCarte);
 
-            return expediteur.Retirer(
-                transaction.Montant);
+                if (carte != null)
+                {
+                    carte.AjouterTransaction(
+                        transaction);
+                }
+            }
+
+            return resultat;
         }
 
 
 
-        private bool ExecuterTransfert(
-            Transaction transaction)
+        /// <summary>
+        /// Exécute un transfert entre deux comptes.
+        /// </summary>
+        private bool ExecuterTransfert(Transaction transaction)
         {
             Compte expediteur =
                 ObtenirCompte(
                     transaction.Expediteur);
 
-
             Compte destinataire =
                 ObtenirCompte(
                     transaction.Destinataire);
-
-
 
             if (expediteur == null ||
                 destinataire == null)
             {
                 return false;
             }
-
-
 
             if (!TransfertAutorise(
                 expediteur,
@@ -332,8 +351,6 @@ namespace ProjetBanque.Metier
                 return false;
             }
 
-
-
             if (!PlafondRespecte(
                 expediteur,
                 transaction.Montant,
@@ -342,159 +359,92 @@ namespace ProjetBanque.Metier
                 return false;
             }
 
+            bool resultat =
+                expediteur.EffectuerTransfert(
+                    destinataire,
+                    transaction.Montant);
 
+            if (resultat)
+            {
+                Carte carte =
+                    ObtenirCarte(
+                        expediteur.NumeroCarte);
 
-            return expediteur.EffectuerTransfert(
-                destinataire,
-                transaction.Montant);
+                if (carte != null)
+                {
+                    carte.AjouterTransaction(
+                        transaction);
+                }
+            }
+
+            return resultat;
         }
 
 
         #endregion
 
+        #region Traitement des transactions
 
 
-        #region Traitement transactions
-
-
-        public Statut ExecuterTransaction(
-            Transaction transaction)
+        /// <summary>
+        /// Exécute une transaction et retourne son statut.
+        /// </summary>
+        public Statut ExecuterTransaction(Transaction transaction)
         {
             if (transaction == null)
                 return Statut.KO;
 
 
-
-            if (transactionsTraitees.Contains(
-                transaction.Identifiant))
-            {
-                return Statut.KO;
-            }
-
-
-
             bool resultat = false;
-
-
 
             if (transaction.EstDepot())
             {
-                resultat =
-                    ExecuterDepot(transaction);
+                resultat = ExecuterDepot(transaction);
             }
             else if (transaction.EstRetrait())
             {
-                resultat =
-                    ExecuterRetrait(transaction);
+                resultat = ExecuterRetrait(transaction);
             }
             else if (transaction.EstTransfert())
             {
-                resultat =
-                    ExecuterTransfert(transaction);
+                resultat = ExecuterTransfert(transaction);
             }
 
-
-
-            if (resultat)
-            {
-                transaction.Statut =
-                    Statut.OK;
-
-
-                AjouterHistorique(
-                    transaction);
-            }
-            else
-            {
-                transaction.Statut =
-                    Statut.KO;
-            }
-
-
-
-            transactionsTraitees.Add(
-                transaction.Identifiant);
-
-
+            transaction.Statut =
+                resultat ? Statut.OK : Statut.KO;
 
             return transaction.Statut;
         }
 
 
 
+        /// <summary>
+        /// Exécute toutes les transactions dans l'ordre
+        /// de déclaration et génère la liste des statuts.
+        /// </summary>
         public List<StatutCsv> ExecuterTransactions(
             List<TransactionCsv> transactions)
         {
-            List<StatutCsv> resultats =
+            List<StatutCsv> statuts =
                 new List<StatutCsv>();
-
-
 
             foreach (TransactionCsv ligne in transactions)
             {
                 Transaction transaction =
                     ConvertirTransaction(ligne);
 
-
-
                 Statut statut =
                     ExecuterTransaction(transaction);
 
-
-
-                resultats.Add(
+                statuts.Add(
                     new StatutCsv
                     {
-                        Identifiant =
-                            transaction.Identifiant,
-
-                        Statut =
-                            statut
+                        Identifiant = transaction.Identifiant,
+                        Statut = statut
                     });
             }
 
-
-
-            return resultats;
-        }
-
-
-        #endregion
-
-
-
-        #region Historique cartes
-
-
-        private void AjouterHistorique(
-            Transaction transaction)
-        {
-            if (transaction.Expediteur == 0)
-                return;
-
-
-            Compte compte =
-                ObtenirCompte(
-                    transaction.Expediteur);
-
-
-
-            if (compte == null)
-                return;
-
-
-
-            Carte carte =
-                ObtenirCarte(
-                    compte.NumeroCarte);
-
-
-
-            if (carte != null)
-            {
-                carte.AjouterTransaction(
-                    transaction);
-            }
+            return statuts;
         }
 
 
@@ -505,6 +455,9 @@ namespace ProjetBanque.Metier
         #region Accesseurs
 
 
+        /// <summary>
+        /// Retourne tous les comptes.
+        /// </summary>
         public Dictionary<int, Compte> Comptes
         {
             get
@@ -515,6 +468,9 @@ namespace ProjetBanque.Metier
 
 
 
+        /// <summary>
+        /// Retourne toutes les cartes.
+        /// </summary>
         public Dictionary<string, Carte> Cartes
         {
             get
@@ -527,4 +483,6 @@ namespace ProjetBanque.Metier
         #endregion
     }
 }
+
+
 

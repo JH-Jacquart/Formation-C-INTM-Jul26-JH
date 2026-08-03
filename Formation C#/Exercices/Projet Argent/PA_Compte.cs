@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Banque
+namespace ProjetBanque.Metier
 {
     /// Représente un compte bancaire.
     public class Compte

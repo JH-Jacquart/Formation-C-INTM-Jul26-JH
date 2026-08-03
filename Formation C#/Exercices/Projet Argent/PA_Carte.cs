@@ -80,7 +80,7 @@ namespace ProjetBanque.Metier
             if (compte == null)
                 return false;
 
-
+            //check si un compte existe pas deja (pour eviter doublon)
             if (comptes.Any(c =>
                 c.Identifiant == compte.Identifiant))
                 return false;

@@ -49,7 +49,6 @@
     <Compile Include="PA_Compte.cs" />
     <Compile Include="PA_CompteReader.cs" />
     <Compile Include="PA_CsvModels.cs" />
-    <Compile Include="PA_Entrée.cs" />
     <Compile Include="PA_StatutWriter.cs" />
     <Compile Include="PA_Transaction.cs" />
     <Compile Include="PA_TransactionReader.cs" />

@@ -1,4 +1,4 @@
-﻿using Banque;
+﻿//using Banque;//
 using ProjetBanque.DTO;
 using System;
 using System.Collections.Generic;
@@ -47,9 +47,7 @@ namespace ProjetBanque.Metier
         #region Chargement depuis les DTO
 
 
-        /// <summary>
         /// Charge les cartes provenant du fichier CSV.
-        /// </summary>
         public void ChargerCartes(List<CarteCsv> donnees)
         {
             foreach (CarteCsv ligne in donnees)
@@ -64,10 +62,7 @@ namespace ProjetBanque.Metier
         }
 
 
-
-        /// <summary>
         /// Charge les comptes provenant du fichier CSV.
-        /// </summary>
         public void ChargerComptes(List<CompteCsv> donnees)
         {
             foreach (CompteCsv ligne in donnees)
@@ -84,10 +79,7 @@ namespace ProjetBanque.Metier
         }
 
 
-
-        /// <summary>
         /// Convertit un DTO en objet métier.
-        /// </summary>
         public Transaction ConvertirTransaction(
             TransactionCsv ligne)
         {
@@ -104,9 +96,7 @@ namespace ProjetBanque.Metier
         #region Gestion des cartes
 
 
-        /// <summary>
         /// Ajoute une carte à la banque.
-        /// </summary>
         public bool AjouterCarte(Carte carte)
         {
             if (carte == null)
@@ -118,15 +108,12 @@ namespace ProjetBanque.Metier
             cartes.Add(
                 carte.NumeroCarte,
                 carte);
-
+           
             return true;
         }
 
 
-
-        /// <summary>
         /// Retourne une carte à partir de son numéro.
-        /// </summary>
         public Carte ObtenirCarte(string numeroCarte)
         {
             if (numeroCarte == null)
@@ -146,10 +133,7 @@ namespace ProjetBanque.Metier
 
         #region Gestion des comptes
 
-
-        /// <summary>
         /// Ajoute un compte à la banque.
-        /// </summary>
         public bool AjouterCompte(Compte compte)
         {
             if (compte == null)
@@ -176,10 +160,7 @@ namespace ProjetBanque.Metier
         }
 
 
-
-        /// <summary>
         /// Recherche un compte par son identifiant.
-        /// </summary>
         public Compte ObtenirCompte(int identifiant)
         {
             comptes.TryGetValue(
@@ -195,10 +176,8 @@ namespace ProjetBanque.Metier
         #region Vérifications métier
 
 
-        /// <summary>
         /// Vérifie si deux comptes appartiennent
         /// à la même carte bancaire.
-        /// </summary>
         private bool MemeCarte(
             Compte compte1,
             Compte compte2)
@@ -209,15 +188,11 @@ namespace ProjetBanque.Metier
 
 
 
-        /// <summary>
         /// Vérifie si un transfert est autorisé.
-        ///
         /// Même carte :
         /// toutes les opérations sont autorisées.
-        ///
         /// Cartes différentes :
         /// uniquement entre deux comptes Courant.
-        /// </summary>
         private bool TransfertAutorise(
             Compte expediteur,
             Compte destinataire)
@@ -238,10 +213,8 @@ namespace ProjetBanque.Metier
 
 
 
-        /// <summary>
         /// Vérifie que le plafond de la carte
         /// n'est pas dépassé.
-        /// </summary>
         private bool PlafondRespecte(
             Compte compte,
             decimal montant,
@@ -265,9 +238,7 @@ namespace ProjetBanque.Metier
         #region Exécution des opérations
 
 
-        /// <summary>
         /// Exécute un dépôt (expéditeur = 0).
-        /// </summary>
         private bool ExecuterDepot(Transaction transaction)
         {
             Compte destinataire =
@@ -283,9 +254,7 @@ namespace ProjetBanque.Metier
 
 
 
-        /// <summary>
         /// Exécute un retrait (destinataire = 0).
-        /// </summary>
         private bool ExecuterRetrait(Transaction transaction)
         {
             Compte expediteur =
@@ -325,9 +294,7 @@ namespace ProjetBanque.Metier
 
 
 
-        /// <summary>
         /// Exécute un transfert entre deux comptes.
-        /// </summary>
         private bool ExecuterTransfert(Transaction transaction)
         {
             Compte expediteur =
@@ -386,9 +353,7 @@ namespace ProjetBanque.Metier
         #region Traitement des transactions
 
 
-        /// <summary>
         /// Exécute une transaction et retourne son statut.
-        /// </summary>
         public Statut ExecuterTransaction(Transaction transaction)
         {
             if (transaction == null)
@@ -418,10 +383,8 @@ namespace ProjetBanque.Metier
 
 
 
-        /// <summary>
         /// Exécute toutes les transactions dans l'ordre
         /// de déclaration et génère la liste des statuts.
-        /// </summary>
         public List<StatutCsv> ExecuterTransactions(
             List<TransactionCsv> transactions)
         {
@@ -455,9 +418,7 @@ namespace ProjetBanque.Metier
         #region Accesseurs
 
 
-        /// <summary>
         /// Retourne tous les comptes.
-        /// </summary>
         public Dictionary<int, Compte> Comptes
         {
             get
@@ -468,9 +429,7 @@ namespace ProjetBanque.Metier
 
 
 
-        /// <summary>
         /// Retourne toutes les cartes.
-        /// </summary>
         public Dictionary<string, Carte> Cartes
         {
             get

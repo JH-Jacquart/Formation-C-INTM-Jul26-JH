@@ -1,4 +1,4 @@
-﻿using Banque;
+﻿//using Banque;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -65,7 +65,7 @@ namespace ProjetBanque.IO
 
                 if (!DateTime.TryParseExact(
                     champs[1].Trim(),
-                    "dd/MM/yyyy HH:mm:ss",
+                    "dd/MM/yyyy HH :mm :ss",
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.None,
                     out DateTime date))

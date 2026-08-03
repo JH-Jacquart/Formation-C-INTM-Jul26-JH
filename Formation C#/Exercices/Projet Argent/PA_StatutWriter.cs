@@ -1,4 +1,4 @@
-﻿using Banque;
+﻿//using Banque;
 using System.Collections.Generic;
 using System.IO;
 using ProjetBanque.DTO;
@@ -25,7 +25,7 @@ namespace ProjetBanque.IO
                 foreach (StatutCsv statut in statuts)
                 {
                     writer.WriteLine(
-                        $"{statut.Identifiant};{statut.Statut}");
+                        $"|{statut.Identifiant};{statut.Statut}");
                 }
 
             }

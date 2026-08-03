@@ -8,42 +8,46 @@ namespace ProjetBanque
 {
     internal class Program
     {
+
         static void Main(string[] args)
+                      
         {
             Console.WriteLine(
                 "=== Traitement bancaire ===");
-
-
-            /*
-             * Chemins des fichiers CSV
-             */
-            string fichierCartes =
-                "Cartes.csv";
+                                        
+        //Chemins des fichiers CSV
+        
+        string fichierCartes =
+                "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\Projet Argent\\cartes.csv";
+                //"cartes.csv";
 
             string fichierComptes =
-                "Comptes.csv";
+                "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\Projet Argent\\comptes.csv";
+                //"comptes.csv";
 
             string fichierTransactions =
-                "Transactions.csv";
+                "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\Projet Argent\\transactions.csv";
+                //"transactions.csv";
 
             string fichierSortie =
-                "Statuts.csv";
+                "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\Projet Argent\\statuts.csv";
+                //"statuts.csv";
 
 
 
-            /*
-             * Création de la banque
-             */
+            
+             //Création de la banque
+             
             Banque banque =
                 new Banque();
 
 
 
-            /*
-             * ============================
-             * Chargement des cartes
-             * ============================
-             */
+            
+             //* ============================
+             //* Chargement des cartes
+             //* ============================
+             
 
             CarteReader carteReader =
                 new CarteReader();
@@ -64,11 +68,11 @@ namespace ProjetBanque
 
 
 
-            /*
-             * ============================
-             * Chargement des comptes
-             * ============================
-             */
+            
+             //* ============================
+             //* Chargement des comptes
+             //* ============================
+             
 
             CompteReader compteReader =
                 new CompteReader();
@@ -89,11 +93,11 @@ namespace ProjetBanque
 
 
 
-            /*
-             * ============================
-             * Chargement des transactions
-             * ============================
-             */
+            
+             //* ============================
+             //* Chargement des transactions
+             //* ============================
+             
 
             TransactionReader transactionReader =
                 new TransactionReader();
@@ -110,11 +114,11 @@ namespace ProjetBanque
 
 
 
-            /*
-             * ============================
-             * Exécution des transactions
-             * ============================
-             */
+            
+             //* ============================
+             //* Exécution des transactions
+             //* ============================
+             
 
             List<StatutCsv> statuts =
                 banque.ExecuterTransactions(
@@ -122,11 +126,11 @@ namespace ProjetBanque
 
 
 
-            /*
-             * ============================
-             * Écriture du fichier résultat
-             * ============================
-             */
+            
+             //* ============================
+             //* Écriture du fichier résultat
+             //* ============================
+             
 
             StatutWriter statutWriter =
                 new StatutWriter();

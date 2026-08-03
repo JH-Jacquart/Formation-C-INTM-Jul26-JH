@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Banque
+namespace ProjetBanque.Metier
 {
     /// Représente une transaction bancaire.
     /// Une transaction décrit un flux monétaire entre
@@ -99,14 +99,18 @@ namespace Banque
             return Expediteur != 0
                 && Destinataire == 0;
         }
-
+        public bool EstVirement()
+        {
+            return Expediteur != 0
+                && Destinataire != 0;
+        }
 
         /// Vérifie si la transaction est un transfert.
         /// Exemple :
         /// Compte -> Compte
         /// Correspond aux virements
         /// et prélèvements.
-        public bool EstTransfert()
+        public bool EstTransfert()//sert à r?
         {
             return Expediteur != 0
                 && Destinataire != 0;

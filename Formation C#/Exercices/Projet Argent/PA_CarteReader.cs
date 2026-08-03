@@ -1,4 +1,4 @@
-﻿using Banque;
+﻿//using Banque;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -47,7 +47,7 @@ namespace ProjetBanque.IO
                 if (numeroCarte.Length != 16)
                     continue;
 
-
+                // si ne peut être converti en long => exit boucle
                 if (!long.TryParse(numeroCarte, out _))
                     continue;
 

@@ -422,6 +422,9 @@ namespace Or.Business
             string dossierProjet = Path.GetFullPath(Path.Combine(dossierRef, @"..\..\.."));
 
             string chemin = Path.Combine(dossierProjet, fileDb);
+            //debug/
+            Console.WriteLine(chemin);
+            ////////
             return "Data Source=" + chemin;
         }
 

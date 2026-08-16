@@ -28,7 +28,7 @@ namespace ProjetBanque.Metier
         public IReadOnlyList<Compte> Comptes
         {
             get { return comptes.AsReadOnly(); }
-        }
+        } // Intéressant
 
 
         /// Accès en lecture seule à l'historique.
@@ -38,7 +38,7 @@ namespace ProjetBanque.Metier
         }
 
 
-        /// Constructeur d'une carte bancaire.
+        /// Constructeur d'une carte bancaire. - bonne idée défensive les if 
         public Carte(
             string numeroCarte,
             decimal plafond)
@@ -177,7 +177,7 @@ namespace ProjetBanque.Metier
                 TotalDebitDesDixDerniersJours(
                     dateTransaction);
 
-
+            // Bien
             return debitActuel + montant <= Plafond;
         }
 

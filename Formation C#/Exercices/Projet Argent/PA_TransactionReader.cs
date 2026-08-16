@@ -1,12 +1,10 @@
-﻿//using Banque;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using ProjetBanque.DTO;
 
 namespace ProjetBanque.IO
-//namespace PA
 {
     public class TransactionReader
     {
@@ -104,7 +102,7 @@ namespace ProjetBanque.IO
                     continue;
                 }
 
-
+                // Bonne vérification
 
                 if (expediteur < 0 ||
                     destinataire < 0)

@@ -1,11 +1,8 @@
-﻿//using Banque;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using ProjetBanque.DTO;
 
 namespace ProjetBanque.IO
-//namespace PA
 {
     public class CarteReader
     {
@@ -16,7 +13,7 @@ namespace ProjetBanque.IO
         {
             List<CarteCsv> cartes =
                 new List<CarteCsv>();
-
+            // Intéressant !
             HashSet<string> numerosExistants =
                 new HashSet<string>();
 
@@ -24,7 +21,7 @@ namespace ProjetBanque.IO
             if (!File.Exists(chemin))
                 return cartes;
 
-
+            // Pourquoi pas FileStream/StreamReader ?
             foreach (string ligne in File.ReadLines(chemin))
             {
                 if (string.IsNullOrWhiteSpace(ligne))
@@ -71,7 +68,7 @@ namespace ProjetBanque.IO
                         continue;
                     }
 
-
+                    // Vérification du Plafond !!
                     if (plafond < 500 ||
                         plafond > 3000)
                     {
@@ -91,7 +88,7 @@ namespace ProjetBanque.IO
                     });
             }
 
-
+            // Tout est vérifié !
             return cartes;
         }
     }

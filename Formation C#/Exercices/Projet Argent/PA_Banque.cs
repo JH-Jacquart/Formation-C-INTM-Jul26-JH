@@ -1,5 +1,4 @@
-﻿//using Banque;//
-using ProjetBanque.DTO;
+﻿using ProjetBanque.DTO;
 using System;
 using System.Collections.Generic;
 
@@ -362,6 +361,7 @@ namespace ProjetBanque.Metier
 
             bool resultat = false;
 
+            // Les trois types d'opérations
             if (transaction.EstDepot())
             {
                 resultat = ExecuterDepot(transaction);

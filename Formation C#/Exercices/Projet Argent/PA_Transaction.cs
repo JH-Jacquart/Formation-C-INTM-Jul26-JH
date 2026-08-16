@@ -110,7 +110,7 @@ namespace ProjetBanque.Metier
         /// Compte -> Compte
         /// Correspond aux virements
         /// et prélèvements.
-        public bool EstTransfert()//sert à r?
+        public bool EstTransfert()//sert à rien
         {
             return Expediteur != 0
                 && Destinataire != 0;

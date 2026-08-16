@@ -419,7 +419,7 @@ namespace Or.Business
         private static string ConstructionConnexionString(string fileDb)
         {
             string dossierRef = Directory.GetCurrentDirectory();
-            string dossierProjet = Path.GetFullPath(Path.Combine(dossierRef, @"..\..\.."));
+            string dossierProjet = Path.GetFullPath(Path.Combine(dossierRef, @"..\.."));
 
             string chemin = Path.Combine(dossierProjet, fileDb);
             //debug/

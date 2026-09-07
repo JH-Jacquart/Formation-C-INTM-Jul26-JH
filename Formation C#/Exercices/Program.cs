@@ -12,7 +12,7 @@ namespace Exercices
     {
         static void Main(string[] args)
         {
-            /*
+            
             //Serie 1----------------------------------------------------
 
             //Ex1
@@ -27,7 +27,7 @@ namespace Exercices
 
             //Ex3
             Console.WriteLine("S1.Ex3");
-            Pyramid.PyramidConstruction(20, false);
+            Pyramid.PyramidConstruction(20, true);
 
             //Ex4
             Console.WriteLine("S1.Ex4");
@@ -39,6 +39,7 @@ namespace Exercices
             // comment réutiliser le n d'entrée dans le write
             
 
+            /*
             //Serie 2-----------------------------------------------------
 
             //Ex1
@@ -108,7 +109,7 @@ namespace Exercices
             */
 
 
-
+            /*
             //Serie 3-----------------------------------------------------
 
             //Ex1 Traitement Administratif
@@ -176,6 +177,7 @@ namespace Exercices
             string FSortie = "C:\\Users\\Formation\\Desktop\\Repertoires Visual Studio JH\\Formation C#\\Exercices\\test_sortie.csv";
             ClassCouncil.SchoolMeans(FEntree, FSortie);
             Console.WriteLine("check les fichiers");
+            */
         }
     }
 }

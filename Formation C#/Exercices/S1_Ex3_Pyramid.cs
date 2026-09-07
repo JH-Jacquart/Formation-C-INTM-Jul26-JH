@@ -13,24 +13,48 @@ namespace Exercice
     {
         public static void PyramidConstruction(int n, bool isSmooth)
         {
-            for (int j = 1; j <= n; j++)
+            if (isSmooth)
             {
-                // Affiche x (n - j) fois
-                for (int i = 0; i < n - j; i++)
+                for (int j = 1; j <= n; j++)
                 {
-                    Console.Write(" ");
-                }
+                    // Affiche _ (n - j) fois
+                    for (int i = 0; i < n - j; i++)
+                    {
+                        Console.Write(" ");
+                    }
 
-                // Affiche + (2j - 1) fois
-                for (int i = 0; i < 2 * j - 1; i++)
+                    // Affiche +ou- (2j - 1) fois
+                    for (int i = 0; i < 2 * j - 1; i++)
+                    {
+
+                            Console.Write("A");
+                    }
+
+                    Console.WriteLine();
+                }
+            }
+
+            if (!isSmooth)
+            {
+                for (int j = 1; j <= n; j++)
                 {
-                    if ((j+1)%2==0)
-                        Console.Write("+");
-                    else
-                        Console.Write("-");
-                }
+                    // Affiche _ (n - j) fois
+                    for (int i = 0; i < n - j; i++)
+                    {
+                        Console.Write(" ");
+                    }
 
-                Console.WriteLine();
+                    // Affiche +ou- (2j - 1) fois
+                    for (int i = 0; i < 2 * j - 1; i++)
+                    {
+                        if ((j + 1) % 2 == 0)
+                            Console.Write("+");
+                        else
+                            Console.Write("-");
+                    }
+
+                    Console.WriteLine();
+                }
             }
         }
     }
